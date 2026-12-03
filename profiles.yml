@@ -1,0 +1,13 @@
+portfolio_warehouse:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('WAREHOUSE_HOST', 'localhost') }}"
+      user: "{{ env_var('WAREHOUSE_USER', 'portfolio') }}"
+      password: "{{ env_var('WAREHOUSE_PASSWORD', 'portfolio_local_password') }}"
+      port: "{{ env_var('WAREHOUSE_PORT', '5432') | int }}"
+      dbname: "{{ env_var('WAREHOUSE_DB', 'portfolio') }}"
+      schema: analytics
+      threads: 4
+      connect_timeout: 10

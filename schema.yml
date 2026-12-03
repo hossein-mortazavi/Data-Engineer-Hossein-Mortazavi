@@ -1,0 +1,15 @@
+version: 2
+models:
+  - name: fct_orders
+    description: Order-level analytical fact table.
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+      - name: order_total
+        tests:
+          - not_null

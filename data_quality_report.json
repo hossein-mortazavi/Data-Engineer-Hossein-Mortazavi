@@ -1,0 +1,8 @@
+{
+  "status": "not_run",
+  "note": "Generated after validate_data_quality task runs.",
+  "records_checked": null,
+  "null_values_total": null,
+  "duplicate_records": null,
+  "invalid_records_count": null
+}

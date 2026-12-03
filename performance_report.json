@@ -1,0 +1,6 @@
+{
+  "status": "not_run",
+  "note": "Performance measurements are generated from a real local run.",
+  "transform_duration_seconds": null,
+  "records_per_second": null
+}

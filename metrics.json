@@ -1,0 +1,8 @@
+{
+  "status": "not_run",
+  "note": "Placeholder. Run the Airflow DAG to generate measured execution metrics.",
+  "records_extracted": null,
+  "records_transformed": null,
+  "records_loaded": null,
+  "transform_duration_seconds": null
+}
