@@ -12,7 +12,7 @@ Apache Airflow orchestrates the workflow, while dbt transforms warehouse data in
 
 ## Architecture
 
-![Data Engineering Architecture](reports/visualizations/architecture.png)
+(architecture.png)
 
 ### Pipeline Workflow
 
