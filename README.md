@@ -1,140 +1,289 @@
 # Data Engineer
 
-A reproducible portfolio project demonstrating batch ingestion, PySpark transformations,
-automated data-quality checks, PostgreSQL loading, dbt modeling, Airflow orchestration,
-Docker-based local execution, and GitHub Actions CI.
+An end to end data engineering project built with Python, SQL, Apache Spark, PySpark, Apache Airflow, dbt, PostgreSQL, and Docker.
 
-> **Portfolio integrity:** the checked-in report files are clearly marked as starter examples.
-> Run the pipeline to generate execution specific metrics. Do not present the sample metrics
-> as measured performance results.
+This project demonstrates how to build, automate, validate, and monitor a data pipeline, from raw data ingestion to analytical data modeling and reporting.
+
+## Project Overview
+
+The pipeline processes order data through automated ETL/ELT workflows, applies data quality validation, performs distributed data processing with Spark, and loads validated records into a PostgreSQL data warehouse.
+
+Apache Airflow orchestrates the workflow, while dbt transforms warehouse data into analytical models.
 
 ## Architecture
 
+![Data Engineering Architecture](reports/visualizations/architecture.png)
+
+### Pipeline Workflow
+
+1. **Data Ingestion:** Extract data from CSV sources.
+2. **Data Processing:** Clean, transform, and prepare data using Python and PySpark.
+3. **Data Validation:** Detect missing values, duplicates, invalid records, and schema issues.
+4. **Workflow Orchestration:** Automate pipeline execution using Apache Airflow.
+5. **Data Loading:** Load validated records into PostgreSQL.
+6. **Data Modeling:** Build staging and analytical models using dbt and SQL.
+7. **Monitoring & Reporting:** Generate pipeline metrics, performance reports, and data quality dashboards.
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming | Python, SQL |
+| Data Processing | Apache Spark, PySpark |
+| Orchestration | Apache Airflow |
+| Data Transformation | dbt |
+| Database | PostgreSQL |
+| Data Engineering | ETL, ELT, Data Pipelines |
+| Containerization | Docker, Docker Compose |
+| Testing | Pytest |
+| Code Quality | Ruff |
+| CI/CD | GitHub Actions |
+| Reporting | JSON, HTML |
+
+## Project Structure
+
 ```text
-CSV source
-   |
-   v
-Airflow DAG
-   |
-   +--> Extract --> Raw CSV
-   |
-   +--> PySpark transform --> Processed CSV
-   |
-   +--> Data quality validation
-   |
-   +--> Load to PostgreSQL
-   |
-   +--> dbt staging + mart models
-   |
-   +--> JSON reports + HTML dashboards
+End-to-End-Data-Engineering-Platform/
+│
+├── airflow/
+│   └── dags/
+│       └── etl_pipeline.py
+│
+├── src/
+│   ├── processing/
+│   │   └── spark_processor.py
+│   ├── validation/
+│   │   └── data_quality.py
+│   └── tasks.py
+│
+├── dbt/
+│   ├── models/
+│   │   ├── staging/
+│   │   └── marts/
+│   ├── dbt_project.yml
+│   └── profiles.yml
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── reports/
+│   ├── metrics.json
+│   ├── data_quality_report.json
+│   ├── pipeline_report.json
+│   ├── performance_report.json
+│   └── visualizations/
+│       ├── architecture.png
+│       ├── pipeline_dashboard.html
+│       └── data_quality.html
+│
+├── tests/
+│   ├── test_data_quality.py
+│   └── test_spark_processor.py
+│
+├── docs/
+│   └── architecture.md
+│
+├── docker/
+│   └── init-db.sql
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+│
+├── docker-compose.yml
+├── Dockerfile
+├── requirements.txt
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
-See `reports/visualizations/architecture.png` for the architecture diagram.
+## Key Features
 
-## Stack
+### 1. Automated ETL Pipeline
 
-- Python 3.11, SQL, PySpark
-- Apache Airflow 2.10
-- PostgreSQL 16
-- dbt Core + dbt-postgres
+- Automated data extraction.
+- Data transformation using Python and PySpark.
+- Data loading into PostgreSQL.
+- Workflow orchestration with Apache Airflow.
+- Automated pipeline execution and task dependencies.
+
+### 2. Distributed Data Processing
+
+- PySpark-based data transformation.
+- Data type conversion and normalization.
+- Data aggregation and calculated fields.
+- Scalable processing architecture.
+
+### 3. Data Quality & Validation
+
+The validation module checks:
+
+- Missing and NULL values.
+- Duplicate order IDs.
+- Missing required columns.
+- Invalid data types.
+- Negative quantities and prices.
+- Invalid records and schema issues.
+
+Invalid datasets are blocked before warehouse loading.
+
+### 4. Data Modeling with dbt
+
+- Staging models.
+- Analytical fact tables.
+- SQL transformations.
+- Unique and NOT NULL tests.
+- Modular and maintainable data models.
+
+### 5. Monitoring & Reporting
+
+The project generates four JSON reports:
+
+| Report | Description |
+|---|---|
+| `metrics.json` | Extracted, transformed, and loaded records |
+| `data_quality_report.json` | Missing values, duplicates, and invalid records |
+| `pipeline_report.json` | Pipeline execution status |
+| `performance_report.json` | Processing duration and throughput |
+
+HTML dashboards:
+
+- `pipeline_dashboard.html`
+- `data_quality.html`
+
+### 6. Docker & Automation
+
+- Containerized local environment.
+- PostgreSQL database service.
+- Airflow webserver and scheduler.
+- Automated testing with GitHub Actions.
+- Code quality checks using Ruff.
+
+## Installation & Execution
+
+### Requirements
+
+- Docker Desktop or Docker Engine
 - Docker Compose
-- pytest, Ruff, GitHub Actions
+- Git
 
-## Project layout
+### Step 1. Clone Repository
 
-```text
-airflow/dags/etl_pipeline.py       # Airflow orchestration
-src/processing/spark_processor.py # PySpark transformation
-src/validation/data_quality.py    # Data quality rules
-src/tasks.py                      # Pipeline task implementations
-dbt/                              # dbt project, staging and mart models
-reports/                          # JSON reports and generated HTML
-tests/                            # Unit tests
-docker-compose.yml                # Local services
-.github/workflows/                # CI checks
+```bash
+git clone https://github.com/YOUR_USERNAME/End-to-End-Data-Engineering-Platform.git
+
+cd End-to-End-Data-Engineering-Platform
 ```
 
-## Run locally
+### Step 2. Configure Environment
 
-Requirements: Docker Desktop (or Docker Engine) with Docker Compose.
+Create your local environment file:
 
-1. Clone the repository.
-2. Copy `.env.example` to `.env`.
-3. Build and initialize services:
+```bash
+cp .env.example .env
+```
+
+Update the database credentials if needed.
+
+### Step 3. Build Docker Images
 
 ```bash
 docker compose build
+```
+
+### Step 4. Initialize Airflow
+
+```bash
 docker compose up airflow-init
+```
+
+### Step 5. Start Services
+
+```bash
 docker compose up -d
 ```
 
-4. Open Airflow at `http://localhost:8080`.
-   Default local credentials are `airflow` / `airflow` (change them before exposing
-   this environment outside your machine).
-5. Enable and trigger the `end_to_end_data_pipeline` DAG.
-6. Generated reports are written to `reports/` and `reports/visualizations/`.
+### Step 6. Access Airflow
 
-Stop services:
+Open:
 
-```bash
-docker compose down
+http://localhost:8080
+
+Default local credentials:
+
+```text
+Username: airflow
+Password: airflow
 ```
 
-Remove containers and the local database volume:
+Enable the following DAG:
 
-```bash
-docker compose down -v
+```text
+end_to_end_data_pipeline
 ```
 
-## What the pipeline does
+Trigger the DAG to execute the pipeline.
 
-1. **Extract:** creates a deterministic sample orders dataset if no source file exists.
-2. **Transform:** uses Spark to normalize values, calculate order totals, and write a
-   processed CSV dataset.
-3. **Validate:** checks required columns, nulls, duplicate order IDs, invalid quantities,
-   and invalid prices. The pipeline fails when blocking errors are found.
-4. **Load:** loads validated records into PostgreSQL.
-5. **Model:** dbt builds a staging model and an order-level mart.
-6. **Report:** writes run metrics, data-quality results, task status, and performance
-   information as JSON and renders HTML dashboards.
+### Step 7. View Reports
 
-## Reports
+After a successful execution, generated reports are available in:
 
-- `reports/metrics.json`
-- `reports/data_quality_report.json`
-- `reports/pipeline_report.json`
-- `reports/performance_report.json`
-- `reports/visualizations/pipeline_dashboard.html`
-- `reports/visualizations/data_quality.html`
+```text
+reports/
+reports/visualizations/
+```
 
-The reports are regenerated by each successful pipeline run. The initial JSON files
-in the repository are placeholders with `status: "not_run"`.
+Open the HTML dashboards in your browser to inspect pipeline execution and data quality results.
 
-## Data model
+## Testing
 
-The source data contains `order_id`, `customer_id`, `order_date`, `product`,
-`quantity`, and `unit_price`.
-
-The dbt mart `fct_orders` contains one row per order and derives `order_total`.
-
-## Tests and code quality
+Run the automated tests:
 
 ```bash
-python -m pytest
+python -m pytest -v
+```
+
+Run code quality checks:
+
+```bash
 ruff check .
 ```
 
-The GitHub Actions workflow runs tests and lint checks on pushes and pull requests.
+## Data Source
 
-## Notes and limitations
+The initial project uses synthetic e-commerce order data.
 
-- This is a local portfolio implementation, not a production deployment.
-- The sample source is synthetic and contains no customer-identifying information.
-- Spark runs in local mode inside the Airflow image.
-- PostgreSQL is used as the local warehouse target. Snowflake, BigQuery, AWS, Azure,
-  and GCP are not claimed as implemented in this version.
-- Before publishing, run the complete stack yourself, inspect the generated reports,
-  and add screenshots from your own successful execution.
+The dataset includes:
 
-  The HTML dashboards are generated by `src/tasks.py` after a successful DAG run.
-Open `pipeline_dashboard.html` or `data_quality.html` in a browser after execution.
+- Order IDs
+- Customer IDs
+- Order dates
+- Product names
+- Quantities
+- Unit prices
+
+Synthetic data is used to demonstrate ingestion, transformation, validation, and analytical modeling without exposing private customer information.
+
+## Future Improvements
+
+- Kafka-based real-time data ingestion.
+- AWS S3 integration.
+- Azure Blob Storage integration.
+- Google Cloud Storage integration.
+- Snowflake and BigQuery warehouse connectors.
+- Advanced pipeline monitoring and alerting.
+- Incremental data processing.
+- Data drift detection.
+- Large-scale Spark processing.
+
+## Project Status
+
+**Initial implementation – under development.**
+
+The repository provides the initial pipeline implementation and supporting infrastructure. Full Docker execution, integration testing, and performance benchmarking should be verified before considering the project production-ready.
+
+---
+
+**Developed as a Data Engineering & Python Engineering Portfolio Project.**
