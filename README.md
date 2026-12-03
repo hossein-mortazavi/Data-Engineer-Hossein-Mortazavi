@@ -1,4 +1,4 @@
-# End Data Engineering 
+# Data Engineer
 
 A reproducible portfolio project demonstrating batch ingestion, PySpark transformations,
 automated data-quality checks, PostgreSQL loading, dbt modeling, Airflow orchestration,
