@@ -12,7 +12,48 @@ Apache Airflow orchestrates the workflow, while dbt transforms warehouse data in
 
 ## Architecture
 
-architecture.png
+
+## Architecture
+
+```mermaid
+flowchart TD
+
+    A["SOURCE<br/>CSV files / API"]
+    B["AIRFLOW<br/>DAG orchestration"]
+    C["PYSPARK<br/>Clean + transform"]
+    D["DATA QUALITY<br/>Nulls / duplicates / schema"]
+
+    E[("POSTGRESQL<br/>Validated raw table")]
+    F["DBT<br/>Staging + fact models"]
+    G["REPORTING<br/>JSON metrics + HTML dashboards"]
+
+    A --> B
+    B --> C
+    C --> D
+    D -->|Valid data| E
+    E --> F
+    F --> G
+
+    D -.-> H["Quality gate blocks invalid data before warehouse loading"]
+
+    B -.-> I["Airflow coordinates each task; execution metadata feeds generated reports"]
+
+    classDef source fill:#ffffff,stroke:#94a9c5,color:#172442,stroke-width:2px
+    classDef airflow fill:#eaf1ff,stroke:#608bd2,color:#172442,stroke-width:2px
+    classDef spark fill:#ffffff,stroke:#94a9c5,color:#172442,stroke-width:2px
+    classDef quality fill:#fff4e7,stroke:#e6a044,color:#172442,stroke-width:2px
+    classDef postgres fill:#e9f6ef,stroke:#69ad87,color:#172442,stroke-width:2px
+    classDef dbt fill:#f1edff,stroke:#9b82d2,color:#172442,stroke-width:2px
+    classDef reporting fill:#eaf1ff,stroke:#608bd2,color:#172442,stroke-width:2px
+
+    class A source
+    class B airflow
+    class C spark
+    class D quality
+    class E postgres
+    class F dbt
+    class G reporting
+```
 
 ### Pipeline Workflow
 
